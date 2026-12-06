@@ -1,0 +1,160 @@
+/* 幽囚の迷宮のほかのアプリの紹介ページ。色はアプリごとに body の theme-* で変える */
+:root {
+  --bg: #0a0908;
+  --glow: rgba(120, 88, 40, 0.4);
+  --accent: #d9b56a;
+  --accent-dim: #a8874a;
+  --text: #e8e2d6;
+  --muted: #a39b8e;
+  --panel: rgba(18, 16, 13, 0.82);
+  --line: rgba(217, 181, 106, 0.32);
+  --font: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+}
+
+.theme-watch {
+  --bg: #04070d;
+  --glow: rgba(46, 86, 150, 0.45);
+  --accent: #d8c49a;
+  --accent-dim: #8796b0;
+  --panel: rgba(10, 16, 28, 0.85);
+  --line: rgba(120, 150, 200, 0.32);
+}
+
+.theme-memories {
+  --bg: #090705;
+  --glow: rgba(150, 100, 40, 0.42);
+  --accent: #e0b25e;
+  --accent-dim: #9c7a3e;
+  --panel: rgba(22, 17, 11, 0.85);
+  --line: rgba(224, 178, 94, 0.3);
+}
+
+.theme-inpeider {
+  --bg: #03060c;
+  --glow: rgba(30, 110, 220, 0.4);
+  --accent: #5cc0ff;
+  --accent-dim: #3a78b0;
+  --text: #e6edf5;
+  --muted: #8d9bb0;
+  --panel: rgba(8, 16, 30, 0.85);
+  --line: rgba(92, 192, 255, 0.3);
+  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.8;
+  background:
+    radial-gradient(ellipse 80% 520px at 50% 0, var(--glow), transparent 75%),
+    var(--bg);
+  background-repeat: no-repeat;
+}
+
+a { color: var(--accent); }
+
+.lang { position: absolute; top: 14px; right: 18px; font-size: 14px; }
+.lang a, .lang span { margin-left: 10px; }
+.lang span { color: var(--muted); }
+
+header.hero { text-align: center; padding: 56px 20px 36px; }
+.app-icon {
+  width: 132px;
+  height: 132px;
+  border-radius: 22%;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6), 0 0 32px var(--glow);
+}
+.hero h1 {
+  margin: 20px 0 4px;
+  font-weight: normal;
+  font-size: clamp(28px, 6vw, 40px);
+  letter-spacing: 0.06em;
+}
+.hero .tagline {
+  margin: 0 auto 26px;
+  max-width: 640px;
+  font-size: clamp(16px, 3.4vw, 20px);
+  color: var(--accent);
+}
+.store-badge { display: inline-block; line-height: 0; }
+.store-badge img { height: 54px; width: auto; }
+.store-note { margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+main { max-width: 980px; margin: 0 auto; padding: 0 20px 40px; }
+section { margin: 44px 0; }
+
+.lead { max-width: 680px; margin-left: auto; margin-right: auto; }
+.lead p { font-size: 17px; margin: 0 0 12px; }
+
+h2 {
+  text-align: center;
+  color: var(--accent);
+  font-weight: normal;
+  font-size: clamp(22px, 4.4vw, 28px);
+  letter-spacing: 0.1em;
+  margin: 0 0 24px;
+}
+h2::before, h2::after {
+  content: "";
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--accent-dim);
+  vertical-align: middle;
+  margin: 0 14px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+.feature {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+.feature h3 { margin: 0 0 8px; color: var(--accent); font-weight: normal; font-size: 19px; }
+.feature p { margin: 0; font-size: 15px; }
+.feature ul { margin: 0; padding-left: 1.2em; font-size: 15px; }
+.feature li + li { margin-top: 4px; }
+
+.shots {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+.shots img {
+  flex: 0 0 auto;
+  height: auto;
+  border: 1px solid var(--line);
+  scroll-snap-align: start;
+}
+.shots-phone img { width: 220px; border-radius: 10px; }
+.shots-watch img { width: 208px; border-radius: 36px; background: #000; }
+
+.closing { text-align: center; }
+.closing p { font-size: 18px; margin: 0 0 22px; }
+
+footer {
+  text-align: center;
+  padding: 28px 20px 40px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+footer nav a { margin: 0 10px; }
+footer p { margin: 10px auto 0; max-width: 760px; }
+
+@media (max-width: 600px) {
+  .shots-phone img { width: 180px; }
+  .shots-watch img { width: 170px; border-radius: 30px; }
+}
