@@ -91,6 +91,7 @@ h2::before, h2::after {
 .intro video {
   width: 260px;
   max-width: 70vw;
+  height: auto;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: #000;
