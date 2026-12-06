@@ -151,12 +151,6 @@ footer {
 footer nav a { margin: 0 10px; white-space: nowrap; }
 footer p { margin: 10px 0 0; }
 
-.studio-logo { width: min(520px, 90%); height: auto; border-radius: 8px; }
-.apps { display: grid; gap: 18px; max-width: 760px; margin: 0 auto; }
-.app { display: flex; gap: 18px; align-items: center; }
-.app img { width: 88px; height: 88px; border-radius: 20px; flex: 0 0 auto; }
-.app h3 a { text-decoration: none; }
-
 @media (max-width: 600px) {
   .intro video { width: 220px; }
   .shots img { width: 180px; }

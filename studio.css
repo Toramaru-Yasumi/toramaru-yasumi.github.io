@@ -1,0 +1,71 @@
+:root {
+  --text: #ece6dc;
+  --muted: #9a8f84;
+  --rust: #b0703c;
+  --line: rgba(176, 112, 60, 0.32);
+}
+
+* { box-sizing: border-box; }
+
+html { background: #000; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  line-height: 1.8;
+  background:
+    radial-gradient(ellipse 70% 38% at 50% 150px, rgba(92, 46, 16, 0.55), rgba(40, 18, 6, 0.25) 55%, transparent 80%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 22px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 22px),
+    #000;
+}
+
+a { color: var(--text); }
+
+.lang { position: absolute; top: 14px; right: 18px; font-size: 14px; }
+.lang a, .lang span { margin-left: 10px; }
+.lang span { color: var(--muted); }
+
+header.hero { text-align: center; padding: 40px 20px 24px; }
+
+.studio-logo {
+  width: min(640px, 96%);
+  height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+}
+
+main { max-width: 780px; margin: 0 auto; padding: 0 20px 48px; }
+
+.apps { display: grid; gap: 16px; }
+
+a.app {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(rgba(34, 20, 12, 0.78), rgba(14, 9, 6, 0.85));
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s, background 0.15s;
+}
+a.app:hover {
+  border-color: rgba(214, 140, 76, 0.7);
+  background: linear-gradient(rgba(52, 30, 16, 0.85), rgba(20, 12, 7, 0.9));
+}
+.app img { width: 88px; height: 88px; border-radius: 20px; flex: 0 0 auto; }
+.app h3 { margin: 0 0 4px; font-weight: normal; font-size: 19px; color: #f3d3a8; }
+.app p { margin: 0; font-size: 15px; color: #cfc6ba; }
+
+footer {
+  text-align: center;
+  padding: 24px 20px 40px;
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid rgba(176, 112, 60, 0.18);
+}
+footer p { margin: 0; }
