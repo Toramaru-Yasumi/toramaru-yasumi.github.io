@@ -16,7 +16,7 @@ body {
   font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
   line-height: 1.8;
   background:
-    radial-gradient(ellipse 70% 38% at 50% 150px, rgba(92, 46, 16, 0.55), rgba(40, 18, 6, 0.25) 55%, transparent 80%),
+    radial-gradient(ellipse 70% 38% at 50% 150px, rgba(92, 46, 16, 0.3), rgba(40, 18, 6, 0.18) 60%, transparent 80%),
     repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 22px),
     repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.012) 0 2px, transparent 2px 22px),
     #000;
@@ -33,8 +33,7 @@ header.hero { text-align: center; padding: 40px 20px 24px; }
 .studio-logo {
   width: min(640px, 96%);
   height: auto;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mix-blend-mode: lighten;
 }
 
 main { max-width: 780px; margin: 0 auto; padding: 0 20px 48px; }
