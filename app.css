@@ -158,3 +158,24 @@ footer p { margin: 10px auto 0; max-width: 760px; }
   .shots-phone img { width: 180px; }
   .shots-watch img { width: 170px; border-radius: 30px; }
 }
+
+.lead.with-video {
+  max-width: 900px;
+  display: flex;
+  gap: 36px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.lead.with-video video {
+  width: 260px;
+  max-width: 70vw;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #000;
+}
+.lead.with-video > div { flex: 1 1 320px; max-width: 520px; }
+@media (max-width: 600px) {
+  .lead.with-video video { width: 220px; }
+}

@@ -7,7 +7,7 @@ SITE = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 WATCH_SHOTS = '/Users/user/CAPTIVES-OF-THE-MAZE-Watch/appstore/screenshots'
 BASE = 'https://toramaru-yasumi.github.io'
-CSS_V = 1
+CSS_V = 2
 
 APPS = [
   {
@@ -50,7 +50,7 @@ APPS = [
   },
   {
     'slug': 'memories-of-the-maze', 'id': '6799565823', 'icon': 'memories-of-the-maze',
-    'theme': 'memories', 'shot_kind': 'phone',
+    'theme': 'memories', 'shot_kind': 'phone', 'video': True,
     'shots': {l: [f'{HERE}/shots/memories-of-the-maze_{l}_{i}.jpg' for i in range(1, 6)] for l in ['ja', 'en']},
     'ja': {
       'name': '追憶の迷宮',
@@ -138,11 +138,15 @@ def write_images():
     os.makedirs(d, exist_ok=True)
     for l, files in a['shots'].items():
       for i, f in enumerate(files, 1):
+        out = f'{d}/shot_{l}_{i}.webp'
+        if not os.path.exists(f):
+          sizes[(a['slug'], l, i)] = Image.open(out).size
+          continue
         im = Image.open(f).convert('RGB')
         w = 416 if a['shot_kind'] == 'watch' else 480
         if im.width != w:
           im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-        im.save(f'{d}/shot_{l}_{i}.webp', quality=84)
+        im.save(out, quality=84)
         sizes[(a['slug'], l, i)] = im.size
     ic = Image.open(f'{SITE}/img/apps/{a["icon"]}.webp').convert('RGB')
     ic.resize((180, 180), Image.LANCZOS).save(f'{SITE}/{a["slug"]}/apple-touch-icon.png')
@@ -174,6 +178,9 @@ def page(a, l, sizes):
     f'height="{sizes[(a["slug"], l, i)][1]}" loading="lazy">'
     for i in range(1, len(a['shots'][l]) + 1))
   lead = '\n'.join(f'    <p>{e(p)}</p>' for p in t['lead'])
+  if a.get('video'):
+    lead = (f'    <video src="{up}img/promo_{l}.mp4" poster="{up}img/promo_{l}.jpg" autoplay muted loop playsinline controls preload="metadata" width="540" height="960"></video>\n'
+            f'    <div>\n{lead}\n    </div>')
   feats = '\n'.join(feature(*f) for f in t['features'])
   closing = f'    <p>{e(t["closing"])}</p>\n' if t['closing'] else ''
   credit = f'  <p>{e(t["credit"])}</p>\n' if t['credit'] else ''
@@ -209,7 +216,7 @@ def page(a, l, sizes):
 </header>
 
 <main>
-  <section class="lead">
+  <section class="lead{' with-video' if a.get('video') else ''}">
 {lead}
   </section>
 
