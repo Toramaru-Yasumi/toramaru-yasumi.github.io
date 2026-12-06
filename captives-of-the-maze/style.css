@@ -44,19 +44,8 @@ header.hero {
   letter-spacing: 0.08em;
 }
 
-.store-button {
-  display: inline-block;
-  padding: 14px 34px;
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-  background: linear-gradient(#3a2d17, #1c150b);
-  color: var(--gold);
-  font-size: 18px;
-  text-decoration: none;
-  letter-spacing: 0.06em;
-  box-shadow: 0 0 24px rgba(217, 181, 106, 0.18);
-}
-.store-button:hover { background: linear-gradient(#4a3a1d, #251c0f); }
+.store-badge { display: inline-block; line-height: 0; }
+.store-badge img { height: 54px; width: auto; }
 .store-note { margin-top: 10px; font-size: 14px; color: var(--muted); }
 
 main { max-width: 980px; margin: 0 auto; padding: 0 20px 40px; }
